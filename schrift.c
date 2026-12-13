@@ -314,6 +314,7 @@ sft_kerning(const SFT *sft, SFT_Glyph leftGlyph, SFT_Glyph rightGlyph,
 	offset += 4;
 
 	while (numTables > 0) {
+		uint_fast32_t subtable = offset;
 		/* Read subtable header. */
 		if (!is_safe_offset(sft->font, offset, 6))
 			return -1;
@@ -348,7 +349,7 @@ sft_kerning(const SFT *sft, SFT_Glyph leftGlyph, SFT_Glyph rightGlyph,
 
 		}
 
-		offset += length;
+		offset = subtable + length;
 		--numTables;
 	}
 

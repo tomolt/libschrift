@@ -542,6 +542,8 @@ init_font(SFT_Font *font)
 	if (!is_safe_offset(font, head, 54))
 		return -1;
 	font->unitsPerEm = getu16(font, head + 18);
+	if (!font->unitsPerEm)
+		return -1;
 	font->locaFormat = geti16(font, head + 50);
 	
 	if (gettable(font, "hhea", &hhea) < 0)
